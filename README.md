@@ -9,6 +9,10 @@ under the GNU AGPL v3. Source: [Qusto-io/qusto-ce](https://github.com/Qusto-io/q
 > (signed, see [Verify the image](#verify-the-image)). This repository pins that tag by default.
 > Newer versions are listed in the [release notes](https://github.com/Qusto-io/qusto-ce/releases).
 > You can also [build the image from source](#build-from-source).
+>
+> **If you ran `v1.0.1`** (withdrawn): its installation page showed a tracking snippet that
+> records nothing. Replace it with the one in
+> [the tracking script help](https://github.com/Qusto-io/qusto-ce/blob/main/docs/help/tracking-script.md).
 
 ## What you get, and what you don't
 
@@ -60,6 +64,7 @@ Open `BASE_URL` and register the first account. Then set `DISABLE_REGISTRATION=i
 1. Read the release notes: <https://github.com/Qusto-io/qusto-ce/releases>.
 2. Back up (below).
 3. Set the new tag in `QUSTO_CE_IMAGE` (`.env`), or pull the latest version of this repository.
+   If you built from source, change or remove the `QUSTO_CE_IMAGE=qusto-ce:local` line.
 4. Run:
 
 ```sh
