@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 env:
-  PUBLISHED_IMAGE: ghcr.io/qusto-io/qusto-ce-community:v1.0.1
+  PUBLISHED_IMAGE: ghcr.io/qusto-io/qusto-ce-community:v1.0.2
   SITE: smoke.example.test
 
 jobs:

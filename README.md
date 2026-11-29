@@ -5,7 +5,7 @@ Run **Qusto Community Edition** on your own server with Docker Compose.
 Qusto CE is a fork of [Plausible Analytics](https://github.com/plausible/analytics)
 under the GNU AGPL v3. Source: [Qusto-io/qusto-ce](https://github.com/Qusto-io/qusto-ce).
 
-> **Status:** the first public image is `ghcr.io/qusto-io/qusto-ce-community:v1.0.1`
+> **Status:** the current public image is `ghcr.io/qusto-io/qusto-ce-community:v1.0.2`
 > (signed, see [Verify the image](#verify-the-image)). This repository pins that tag by default.
 > Newer versions are listed in the [release notes](https://github.com/Qusto-io/qusto-ce/releases).
 > You can also [build the image from source](#build-from-source).
@@ -72,7 +72,7 @@ docker compose up -d   # database migrations run on start
 Releases are signed with keyless cosign from Qusto's GitHub Actions:
 
 ```sh
-cosign verify ghcr.io/qusto-io/qusto-ce-community:v1.0.1 \
+cosign verify ghcr.io/qusto-io/qusto-ce-community:v1.0.2 \
   --certificate-identity-regexp 'https://github.com/Qusto-io/qusto-ce/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
