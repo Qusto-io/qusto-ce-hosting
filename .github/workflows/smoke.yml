@@ -20,7 +20,8 @@ permissions:
   contents: read
 
 env:
-  PUBLISHED_IMAGE: ghcr.io/qusto-io/qusto-ce-community:v1.0.1
+  # Empty while no image is published: the job then builds from source.
+  PUBLISHED_IMAGE: ""
   SITE: smoke.example.test
 
 jobs:
@@ -33,7 +34,7 @@ jobs:
       - name: Use the published image, or build CE from source
         run: |
           set -euo pipefail
-          if docker manifest inspect "$PUBLISHED_IMAGE" >/dev/null 2>&1; then
+          if [ -n "$PUBLISHED_IMAGE" ] && docker manifest inspect "$PUBLISHED_IMAGE" >/dev/null 2>&1; then
             echo "QUSTO_CE_IMAGE=$PUBLISHED_IMAGE" >> "$GITHUB_ENV"
             echo "Using published $PUBLISHED_IMAGE"
           else
