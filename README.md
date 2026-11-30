@@ -6,7 +6,7 @@ Qusto CE is a fork of [Plausible Analytics](https://github.com/plausible/analyti
 under the GNU AGPL v3. Source: [Qusto-io/qusto-ce](https://github.com/Qusto-io/qusto-ce).
 
 > **Status:** the `v1.0.1` image has been withdrawn and `v1.0.2` is not published yet
-> (planned from 6 December 2026). Until then,
+> (planned from 7 December 2026). Until then,
 > [build the image from source](#build-from-source) before you start.
 >
 > **If you already run `v1.0.1`:** its installation page shows a tracking snippet that records
