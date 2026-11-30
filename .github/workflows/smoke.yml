@@ -20,8 +20,7 @@ permissions:
   contents: read
 
 env:
-  # Empty while no image is published: the job then builds from source.
-  PUBLISHED_IMAGE: ""
+  PUBLISHED_IMAGE: ghcr.io/qusto-io/qusto-ce-community:v1.0.2
   SITE: smoke.example.test
 
 jobs:

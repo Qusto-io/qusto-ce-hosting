@@ -5,12 +5,13 @@ Run **Qusto Community Edition** on your own server with Docker Compose.
 Qusto CE is a fork of [Plausible Analytics](https://github.com/plausible/analytics)
 under the GNU AGPL v3. Source: [Qusto-io/qusto-ce](https://github.com/Qusto-io/qusto-ce).
 
-> **Status:** the `v1.0.1` image has been withdrawn and `v1.0.2` is not published yet
-> (planned from 7 December 2026). Until then,
-> [build the image from source](#build-from-source) before you start.
+> **Status:** the current public image is `ghcr.io/qusto-io/qusto-ce-community:v1.0.2`
+> (signed, see [Verify the image](#verify-the-image)). This repository pins that tag by default.
+> Newer versions are listed in the [release notes](https://github.com/Qusto-io/qusto-ce/releases).
+> You can also [build the image from source](#build-from-source).
 >
-> **If you already run `v1.0.1`:** its installation page shows a tracking snippet that records
-> nothing. Replace it with the one in
+> **If you ran `v1.0.1`** (withdrawn): its installation page showed a tracking snippet that
+> records nothing. Replace it with the one in
 > [the tracking script help](https://github.com/Qusto-io/qusto-ce/blob/main/docs/help/tracking-script.md).
 
 ## What you get, and what you don't
@@ -51,9 +52,6 @@ Choose how the site is served:
   publishes the app on `127.0.0.1:8000`. Then use [reverse-proxy/](reverse-proxy/)
   (Caddy or nginx).
 
-No published image is available yet, so [build the image from source](#build-from-source)
-first. It sets `QUSTO_CE_IMAGE` in `.env`. Then start the stack:
-
 ```sh
 docker compose up -d
 ```
@@ -63,27 +61,23 @@ Open `BASE_URL` and register the first account. Then set `DISABLE_REGISTRATION=i
 
 ## Upgrade
 
-Until a published image is available, upgrade by rebuilding from source:
-
-1. Read the [changelog](https://github.com/Qusto-io/qusto-ce/blob/main/CHANGELOG.md).
+1. Read the release notes: <https://github.com/Qusto-io/qusto-ce/releases>.
 2. Back up (below).
-3. Pull the latest version of this repository, and check that `.env` has
-   `QUSTO_CE_IMAGE=qusto-ce:local`.
-4. Run, from this directory:
+3. Set the new tag in `QUSTO_CE_IMAGE` (`.env`), or pull the latest version of this repository.
+   If you built from source, change or remove the `QUSTO_CE_IMAGE=qusto-ce:local` line.
+4. Run:
 
 ```sh
-git -C qusto-ce pull   # or clone it, see "Build from source"
-docker build -t qusto-ce:local qusto-ce
+docker compose pull
 docker compose up -d   # database migrations run on start
 ```
 
 ## Verify the image
 
-There is no published image to verify at the moment. Releases are signed with keyless
-cosign from Qusto's GitHub Actions; replace `<tag>` with a published release:
+Releases are signed with keyless cosign from Qusto's GitHub Actions:
 
 ```sh
-cosign verify ghcr.io/qusto-io/qusto-ce-community:<tag> \
+cosign verify ghcr.io/qusto-io/qusto-ce-community:v1.0.2 \
   --certificate-identity-regexp 'https://github.com/Qusto-io/qusto-ce/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
@@ -118,9 +112,8 @@ docker compose up -d
 ## How this repository is tested
 
 [`.github/workflows/smoke.yml`](.github/workflows/smoke.yml) runs on every change and weekly.
-It boots this compose file with a CE image (built from source while none is published),
-creates an account and a site inside the running app, sends pageviews, and passes only when
-one is **stored in ClickHouse**.
+It boots this compose file with the CE image, creates an account and a site inside the
+running app, sends pageviews, and passes only when one is **stored in ClickHouse**.
 (A new site reaches the ingestion cache within 30 seconds; events sent before that are
 accepted but dropped.)
 

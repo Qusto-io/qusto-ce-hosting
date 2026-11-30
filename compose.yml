@@ -41,9 +41,9 @@ services:
       start_period: 1m
 
   plausible:
-    # No published image at the moment. Build one and set QUSTO_CE_IMAGE
-    # (see README, "Build from source").
-    image: '${QUSTO_CE_IMAGE:?no image set, see Build from source in README.md}'
+    # Pin a release. Releases: https://github.com/Qusto-io/qusto-ce/releases
+    # Verify the signature before upgrading (see README, "Verify the image").
+    image: ${QUSTO_CE_IMAGE:-ghcr.io/qusto-io/qusto-ce-community:v1.0.2}
     restart: always
     command: sh -c "/entrypoint.sh db createdb && /entrypoint.sh db migrate && /entrypoint.sh run"
     depends_on:
